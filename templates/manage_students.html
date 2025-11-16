@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Manage Students</h2>
+
+  <h3>Add Student</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="add">
+    <label>USN <input type="text" name="usn" required></label>
+    <label>Name <input type="text" name="name" required></label>
+    <label>Branch <input type="text" name="branch" required></label>
+    <label>Semester <input type="number" name="semester" min="1" max="8" value="3"></label>
+    <button type="submit" class="btn">Add</button>
+  </form>
+
+  <h3>All Students</h3>
+  <table>
+    <tr><th>USN</th><th>Name</th><th>Branch</th><th>Sem</th><th>Actions</th></tr>
+    {% for s in students %}
+      <tr>
+        <form method="post">
+          <td><input type="text" name="usn" value="{{ s.usn }}" class="inline"></td>
+          <td><input type="text" name="name" value="{{ s.name }}" class="inline"></td>
+          <td><input type="text" name="branch" value="{{ s.branch }}" class="inline"></td>
+          <td><input type="number" name="semester" value="{{ s.semester }}" class="inline" style="width:80px"></td>
+          <td class="actions">
+            <input type="hidden" name="student_id" value="{{ s.id }}">
+            <button name="action" value="edit" class="btn">Save</button>
+            <button name="action" value="delete" class="btn danger" onclick="return confirm('Delete student?')">Delete</button>
+          </td>
+        </form>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('lecturer_dashboard') }}" class="btn secondary">Back</a>
+{% endblock %}

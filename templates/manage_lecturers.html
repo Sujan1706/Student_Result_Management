@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Manage Lecturers</h2>
+
+  <h3>Add Lecturer</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="add">
+    <label>Name <input type="text" name="name" required></label>
+    <label>Username <input type="text" name="username" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <button type="submit" class="btn">Add</button>
+  </form>
+
+  <h3>Change My Username</h3>
+  <form method="post" class="actions">
+    <input type="hidden" name="action" value="change_username">
+    <label>Current: <strong>{{ me.username }}</strong></label>
+    <label>New Username <input type="text" name="new_username" required></label>
+    <button class="btn">Change Username</button>
+  </form>
+
+  <h3>Change My Password</h3>
+  <form method="post" class="actions">
+    <input type="hidden" name="action" value="change_password">
+    <label>Old Password <input type="password" name="old_password" required></label>
+    <label>New Password <input type="password" name="new_password" required></label>
+    <button class="btn">Change Password</button>
+  </form>
+
+  <h3>All Lecturers</h3>
+  <table>
+    <tr><th>Name</th><th>Username</th><th>Actions</th></tr>
+    {% for l in lecturers %}
+      <tr>
+        <td>{{ l.name }}</td>
+        <td>{{ l.username }}</td>
+        <td>
+          <form method="post" class="inline">
+            <input type="hidden" name="lecturer_id" value="{{ l.id }}">
+            <button name="action" value="delete" class="btn danger" onclick="return confirm('Delete lecturer?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('lecturer_dashboard') }}" class="btn secondary">Back</a>
+{% endblock %}

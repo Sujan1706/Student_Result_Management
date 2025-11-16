@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Manage Subjects</h2>
+
+  <h3>Add Subject</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="add">
+    <label>Code <input type="text" name="code" required></label>
+    <label>Name <input type="text" name="name" required></label>
+    <button class="btn">Add</button>
+  </form>
+
+  <h3>All Subjects</h3>
+  <table>
+    <tr><th>Code</th><th>Name</th><th>Actions</th></tr>
+    {% for sub in subjects %}
+      <tr>
+        <form method="post">
+          <td><input type="text" name="code" value="{{ sub.code }}" class="inline"></td>
+          <td><input type="text" name="name" value="{{ sub.name }}" class="inline"></td>
+          <td class="actions">
+            <input type="hidden" name="subject_id" value="{{ sub.id }}">
+            <button name="action" value="edit" class="btn">Save</button>
+            <button name="action" value="delete" class="btn danger" onclick="return confirm('Delete subject?')">Delete</button>
+          </td>
+        </form>
+      </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('lecturer_dashboard') }}" class="btn secondary">Back</a>
+{% endblock %}

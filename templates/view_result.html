@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Subject Result: {{ subject.code }} - {{ subject.name }}</h2>
+
+  <h3>Internal Assessments</h3>
+  <table>
+    <tr><th>IA</th><th>Obtained</th><th>Max</th></tr>
+    {% for ia in ias %}
+      <tr>
+        <td>IA {{ ia.ia_number }}</td>
+        <td>{{ ia.score if ia.score is not none else '—' }}</td>
+        <td>{{ ia.max_score if ia.max_score is not none else '—' }}</td>
+      </tr>
+    {% endfor %}
+    <tr>
+      <th>Total (best two)</th>
+      <th>{{ '%.2f' % total_ia[0] }}</th>
+      <th>{{ '%.2f' % total_ia[1] }}</th>
+    </tr>
+  </table>
+
+  <h3>Assignments</h3>
+  <table>
+    <tr><th>#</th><th>Obtained</th><th>Max</th></tr>
+    {% for a in assignments %}
+      <tr>
+        <td>{{ a.assignment_number }}</td>
+        <td>{{ a.score if a.score is not none else '—' }}</td>
+        <td>{{ a.max_score if a.max_score is not none else '—' }}</td>
+      </tr>
+    {% endfor %}
+    <tr>
+      <th>Total</th>
+      <th>{{ '%.2f' % total_assignments[0] }}</th>
+      <th>{{ '%.2f' % total_assignments[1] }}</th>
+    </tr>
+  </table>
+
+  <h3>Grand Total</h3>
+  <p><strong>{{ '%.2f' % grand_total[0] }}</strong> / {{ '%.2f' % grand_total[1] }}</p>
+
+  <h3>Attendance</h3>
+  <p>{{ attendance if attendance is not none else '—' }}%</p>
+
+  <a href="{{ back_url }}" class="btn secondary">Back</a>
+{% endblock %}

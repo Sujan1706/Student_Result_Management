@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Student Dashboard</h2>
+  <div class="small">USN: {{ student.usn }} | Name: {{ student.name }} | Branch: {{ student.branch }} | Sem: {{ student.semester }}</div>
+
+  <table>
+    <tr>
+      <th>Subject</th>
+      <th>Attendance %</th>
+      <th>IA (best two)</th>
+      <th>Assignments Total</th>
+      <th>Grand Total</th>
+      <th>View</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+      <td>{{ r.subject.code }} - {{ r.subject.name }}</td>
+      <td>{{ r.attendance if r.attendance is not none else '—' }}</td>
+      <td>{{ '%.2f' % r.total_ia[0] }}/{{ '%.2f' % r.total_ia[1] }}</td>
+      <td>{{ '%.2f' % r.total_assignments[0] }}/{{ '%.2f' % r.total_assignments[1] }}</td>
+      <td><strong>{{ '%.2f' % r.grand_total[0] }}</strong>/{{ '%.2f' % r.grand_total[1] }}</td>
+      <td><a class="btn" href="{{ url_for('student_view_result', subject_id=r.subject.id) }}">View Result</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  <a href="{{ url_for('index') }}" class="btn secondary">Home</a>
+{% endblock %}

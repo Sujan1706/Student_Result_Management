@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Student Login</h2>
+  <form method="post">
+    <label>USN
+      <input type="text" name="usn" required>
+    </label>
+    <label>Name
+      <input type="text" name="name" required>
+    </label>
+    <button type="submit" class="btn">Login</button>
+  </form>
+  <a href="{{ url_for('index') }}" class="btn secondary">Back</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>Welcome</h1>
+  <div class="grid">
+    <div>
+      <h3>Student Login</h3>
+      <a class="btn" href="{{ url_for('login_student') }}">Login as Student</a>
+    </div>
+    <div>
+      <h3>Lecturer Login</h3>
+      <a class="btn" href="{{ url_for('login_lecturer') }}">Login as Lecturer</a>
+    </div>
+  </div>
+{% endblock %}

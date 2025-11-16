@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Result Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header>
+      <div><strong>Student Result Management</strong></div>
+      <nav class="nav-links">
+        <a href="{{ url_for('index') }}">Home</a>
+        {% if logged_student %}
+          <a href="{{ url_for('student_dashboard') }}">Student Dashboard</a>
+          <a href="{{ url_for('logout_student') }}">Logout</a>
+        {% endif %}
+        {% if logged_lecturer %}
+          <a href="{{ url_for('lecturer_dashboard') }}">Lecturer Dashboard</a>
+          <a href="{{ url_for('logout_lecturer') }}">Logout</a>
+        {% endif %}
+      </nav>
+    </header>
+    <div class="container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="flash">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>
